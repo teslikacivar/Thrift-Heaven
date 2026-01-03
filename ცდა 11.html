@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrift Heaven</title>
+
+<style>
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --card-bg: #1a1a1a;
+  --btn-bg: #ffffff;
+  --btn-hover: #e0e0e0;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s;
+}
+header {
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 900;
+}
+nav {
+  background: var(--bg-color);
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background 0.2s, transform 0.2s;
+}
+nav a:hover { background: #333333; transform: scale(1.05); }
+#currency { margin-left:20px; padding: 5px 12px; border-radius:6px; border:none; font-weight:bold; cursor:pointer; background: #333333; color: #ffffff; }
+.container { max-width: 1200px; margin:auto; padding:40px 20px; }
+#sale-banner { background:#111111; color:#ffffff; padding:18px; text-align:center; border-radius:10px; margin-bottom:24px; font-weight:bold; font-size:20px; }
+.main-container { display: flex; flex-wrap: wrap; gap: 20px; }
+.products { flex: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.product { background: var(--card-bg); border-radius:12px; padding:20px; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.5); cursor:pointer; transition: transform 0.3s, box-shadow 0.3s; }
+.product:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.7); }
+.product img { width:100%; height:300px; object-fit:cover; border-radius:8px; }
+.price { font-weight:bold; margin:12px 0; font-size:20px; color: var(--text-color); }
+.buy-btn { display:inline-block; margin-top:12px; padding:14px 24px; background: var(--btn-bg); color: #000000; text-decoration:none; border-radius:12px; font-weight: 900; font-size:18px; text-align:center; transition: all 0.3s; box-shadow: 0 4px 12px rgba(255,255,255,0.5); }
+.buy-btn:hover { background: var(--btn-hover); transform: translateY(-3px); }
+#order-panel, #reviews-panel { flex: 1; min-width: 280px; background: var(--card-bg); padding:22px; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.5); }
+#order-panel h2, #reviews-panel h2 { margin-top:0; font-size:24px; color: var(--text-color); }
+#order-panel input, #order-panel textarea, #order-panel select { width:100%; padding:14px; margin-bottom:14px; border-radius:8px; border:1px solid #555555; font-size:16px; background: #000000; color: #ffffff; transition: border-color 0.2s, box-shadow 0.2s; }
+#order-panel input:focus, #order-panel textarea:focus, #order-panel select:focus { outline:none; border-color: #ffffff; box-shadow:0 0 0 3px rgba(255,255,255,0.3); }
+.review { background: var(--card-bg); padding:12px; margin-bottom:12px; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.5); font-size:16px; line-height:1.5; color: #ffffff; }
+#orderMsg { margin-top:12px; font-weight:bold; color:lime; opacity:0; transform:translateY(-10px); transition:all 0.5s; }
+#orderMsg.show { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+<header>Thrift Heaven</header>
+<nav>
+<a href="#products">Shop</a>
+<a href="#reviews-panel">Reviews</a>
+<select id="currency" onchange="changeCurrency()">
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+</select>
+</nav>
+<div class="container" id="sale-banner">🔥 Sale! 10% off on T-shirts this week!</div>
+<div class="container main-container">
+  <div class="products">
+    <div class="product" onclick="selectProduct('Basic T-Shirt')">
+      <img src="https://via.placeholder.com/300x400" />
+      <h3>Basic T-Shirt</h3>
+      <div class="price">25 USD</div>
+      <a class="buy-btn">Buy</a>
+    </div>
+    <div class="product" onclick="selectProduct('Street Hoodie')">
+      <img src="https://via.placeholder.com/300x400" />
+      <h3>Street Hoodie</h3>
+      <div class="price">60 USD</div>
+      <a class="buy-btn">Buy</a>
+    </div>
+  </div>
+  <div id="order-panel">
+    <h2>Shipping Info</h2>
+    <label>Product</label>
+    <input type="text" id="orderProduct" readonly />
+    <label>Size</label>
+    <select id="size" required><option value="">Select size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+    <label>Address</label>
+    <textarea id="address" required placeholder="Your full address"></textarea>
+    <label>Notes (optional)</label>
+    <textarea id="notes" placeholder="Any extra info"></textarea>
+    <a id="payLink" class="buy-btn" target="_blank">Buy</a>
+    <p id="orderMsg"></p>
+  </div>
+  <div id="reviews-panel">
+    <h2>All Reviews</h2>
+    <div class="review">"Great quality! Fast delivery." - Anna</div>
+    <div class="review">"I love the T-shirts, perfect fit." - Michael</div>
+    <div class="review">"Hoodie is cozy and stylish." - Sarah</div>
+    <div class="review">"Excellent customer service!" - David</div>
+  </div>
+</div>
+<footer>© 2026 Thrift Heaven</footer>
+<script>
+const prices={USD:{'Basic T-Shirt':25,'Street Hoodie':60},EUR:{'Basic T-Shirt':23,'Street Hoodie':55}};
+let currentCurrency='USD';
+function changeCurrency(){
+  currentCurrency=document.getElementById('currency').value;
+  document.querySelectorAll('.product')[0].querySelector('.price').innerText=prices[currentCurrency]['Basic T-Shirt']+' '+currentCurrency;
+  document.querySelectorAll('.product')[1].querySelector('.price').innerText=prices[currentCurrency]['Street Hoodie']+' '+currentCurrency;
+  if(document.getElementById('orderProduct').value){
+    let p=document.getElementById('orderProduct').value;
+    document.getElementById('payLink').href=`https://www.paypal.com/paypalme/gugagoxa/${prices[currentCurrency][p]}`;
+  }
+}
+function selectProduct(name){
+  document.getElementById('orderProduct').value=name;
+  document.getElementById('payLink').href=`https://www.paypal.com/paypalme/gugagoxa/${prices[currentCurrency][name]}`;
+}
+</script>
+</body>
+</html>
